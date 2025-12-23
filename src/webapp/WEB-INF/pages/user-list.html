@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>User Management</title>
+</head>
+<body>
+<h1>User List</h1>
+<table>
+    <thead>
+    <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Actions</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="user : ${users}">
+        <td th:text="${user.id}"></td>
+        <td th:text="${user.name}"></td>
+        <td th:text="${user.email}"></td>
+        <td>
+            <a th:href="@{/(editId=${user.id})}">Edit</a>
+            <form action="#" method="post">
+                <input type="hidden" name="id" th:value="${user.id}" />
+                <button type="submit" formaction="/delete">Delete</button>
+            </form>
+        </td>
+    </tr>
+    </tbody>
+</table>
+
+<h2 th:if="${editUser}">Edit User</h2>
+<h2 th:unless="${editUser}">Add User</h2>
+<form th:action="${editUser} ? '/edit' : '/add'" method="post">
+    <input type="hidden" name="id" th:if="${editUser}" th:value="${editUser.id}" />
+    <label>Name: <input type="text" name="name" th:value="${editUser?.name}" required /></label><br>
+    <label>Email: <input type="email" name="email" th:value="${editUser?.email}" required /></label><br>
+    <button type="submit" th:text="${editUser} ? 'Update' : 'Add'"></button>
+</form>
+</body>
+</html>
